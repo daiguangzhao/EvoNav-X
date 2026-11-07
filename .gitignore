@@ -1,0 +1,12 @@
+# your key
+.env
+
+# machine-local
+envs/
+data/
+outputs/
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store

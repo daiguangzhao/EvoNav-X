@@ -1,0 +1,22 @@
+# Versions of the environment used for the paper (Python 3.8). habitat-sim 0.1.7 is installed with conda (scripts/setup_env.sh).
+numpy==1.23.0
+pillow==10.4.0
+requests==2.32.4
+yacs==0.1.8
+gym==0.26.2
+numpy-quaternion==2023.0.4
+opencv-python==4.12.0.88
+attrs==25.3.0
+networkx==3.1
+fastdtw==0.3.4
+dtw==1.4.0
+numba==0.58.1
+llvmlite==0.41.1
+imageio==2.35.1
+imageio-ffmpeg==0.5.1
+scipy==1.10.1
+tqdm==4.67.1
+matplotlib==3.7.5
+gitpython==3.1.45
+pyyaml==6.0.2
+pytest==8.3.5

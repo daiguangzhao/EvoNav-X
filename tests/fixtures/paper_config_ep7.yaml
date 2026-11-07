@@ -1,0 +1,723 @@
+# Habitat config built by the paper runs for episode 7 (paths removed).
+DATASET:
+  CONTENT_SCENES:
+  - '*'
+  DATA_PATH: <split file>
+  EPISODES_ALLOWED:
+  - '7'
+  EPISODES_TO_LOAD: 0
+  LANGUAGES:
+  - '*'
+  ROLES:
+  - guide
+  SCENES_DIR: <scenes dir>
+  SPLIT: val_unseen
+  TYPE: VLN-CE-v1
+ENVIRONMENT:
+  ITERATOR_OPTIONS:
+    CYCLE: false
+    GROUP_BY_SCENE: false
+    MAX_SCENE_REPEAT_EPISODES: -1
+    MAX_SCENE_REPEAT_STEPS: -1
+    NUM_EPISODE_SAMPLE: -1
+    SHUFFLE: false
+    STEP_REPETITION_RANGE: 0.2
+  MAX_EPISODE_SECONDS: 10000000
+  MAX_EPISODE_STEPS: 251
+PYROBOT:
+  BASE_CONTROLLER: proportional
+  BASE_PLANNER: none
+  BUMP_SENSOR:
+    TYPE: PyRobotBumpSensor
+  DEPTH_SENSOR:
+    CENTER_CROP: false
+    HEIGHT: 480
+    MAX_DEPTH: 5.0
+    MIN_DEPTH: 0.0
+    NORMALIZE_DEPTH: true
+    TYPE: PyRobotDepthSensor
+    WIDTH: 640
+  LOCOBOT:
+    ACTIONS:
+    - BASE_ACTIONS
+    - CAMERA_ACTIONS
+    BASE_ACTIONS:
+    - go_to_relative
+    - go_to_absolute
+    CAMERA_ACTIONS:
+    - set_pan
+    - set_tilt
+    - set_pan_tilt
+  RGB_SENSOR:
+    CENTER_CROP: false
+    HEIGHT: 480
+    TYPE: PyRobotRGBSensor
+    WIDTH: 640
+  ROBOT: locobot
+  ROBOTS:
+  - locobot
+  SENSORS:
+  - RGB_SENSOR
+  - DEPTH_SENSOR
+  - BUMP_SENSOR
+SEED: 0
+SIMULATOR:
+  ACTION_SPACE_CONFIG: v0
+  AGENTS:
+  - AGENT_0
+  AGENT_0:
+    ANGULAR_ACCELERATION: 12.56
+    ANGULAR_FRICTION: 1.0
+    COEFFICIENT_OF_RESTITUTION: 0.0
+    HEIGHT: 1.5
+    IS_SET_START_STATE: false
+    LINEAR_ACCELERATION: 20.0
+    LINEAR_FRICTION: 0.5
+    MASS: 32.0
+    RADIUS: 0.1
+    SENSORS:
+    - RGB_SENSOR
+    - DEPTH_SENSOR
+    - RGB_30.0
+    - RGB_60.0
+    - RGB_90.0
+    - RGB_120.0
+    - RGB_150.0
+    - RGB_180.0
+    - RGB_210.0
+    - RGB_240.0
+    - RGB_270.0
+    - RGB_300.0
+    - RGB_330.0
+    - DEPTH_30.0
+    - DEPTH_60.0
+    - DEPTH_90.0
+    - DEPTH_120.0
+    - DEPTH_150.0
+    - DEPTH_180.0
+    - DEPTH_210.0
+    - DEPTH_240.0
+    - DEPTH_270.0
+    - DEPTH_300.0
+    - DEPTH_330.0
+    - RGB_WIDE
+    - RGB_WIDE_LEFT
+    - RGB_WIDE_RIGHT
+    - RGB_WIDE_BACK
+    START_POSITION:
+    - 0
+    - 0
+    - 0
+    START_ROTATION:
+    - 0
+    - 0
+    - 0
+    - 1
+  DEFAULT_AGENT_ID: 0
+  DEPTH_120.0:
+    HEIGHT: 256
+    HFOV: 90
+    MAX_DEPTH: 10.0
+    MIN_DEPTH: 0.0
+    NORMALIZE_DEPTH: false
+    ORIENTATION:
+    - 0.0
+    - 2.0943951023931953
+    - 0.0
+    POSITION:
+    - 0
+    - 1.25
+    - 0
+    TYPE: HabitatSimDepthSensor
+    UUID: depth_120.0
+    WIDTH: 256
+  DEPTH_150.0:
+    HEIGHT: 256
+    HFOV: 90
+    MAX_DEPTH: 10.0
+    MIN_DEPTH: 0.0
+    NORMALIZE_DEPTH: false
+    ORIENTATION:
+    - 0.0
+    - 2.6179938779914944
+    - 0.0
+    POSITION:
+    - 0
+    - 1.25
+    - 0
+    TYPE: HabitatSimDepthSensor
+    UUID: depth_150.0
+    WIDTH: 256
+  DEPTH_180.0:
+    HEIGHT: 256
+    HFOV: 90
+    MAX_DEPTH: 10.0
+    MIN_DEPTH: 0.0
+    NORMALIZE_DEPTH: false
+    ORIENTATION:
+    - 0.0
+    - 3.141592653589793
+    - 0.0
+    POSITION:
+    - 0
+    - 1.25
+    - 0
+    TYPE: HabitatSimDepthSensor
+    UUID: depth_180.0
+    WIDTH: 256
+  DEPTH_210.0:
+    HEIGHT: 256
+    HFOV: 90
+    MAX_DEPTH: 10.0
+    MIN_DEPTH: 0.0
+    NORMALIZE_DEPTH: false
+    ORIENTATION:
+    - 0.0
+    - 3.6651914291880923
+    - 0.0
+    POSITION:
+    - 0
+    - 1.25
+    - 0
+    TYPE: HabitatSimDepthSensor
+    UUID: depth_210.0
+    WIDTH: 256
+  DEPTH_240.0:
+    HEIGHT: 256
+    HFOV: 90
+    MAX_DEPTH: 10.0
+    MIN_DEPTH: 0.0
+    NORMALIZE_DEPTH: false
+    ORIENTATION:
+    - 0.0
+    - 4.1887902047863905
+    - 0.0
+    POSITION:
+    - 0
+    - 1.25
+    - 0
+    TYPE: HabitatSimDepthSensor
+    UUID: depth_240.0
+    WIDTH: 256
+  DEPTH_270.0:
+    HEIGHT: 256
+    HFOV: 90
+    MAX_DEPTH: 10.0
+    MIN_DEPTH: 0.0
+    NORMALIZE_DEPTH: false
+    ORIENTATION:
+    - 0.0
+    - 4.71238898038469
+    - 0.0
+    POSITION:
+    - 0
+    - 1.25
+    - 0
+    TYPE: HabitatSimDepthSensor
+    UUID: depth_270.0
+    WIDTH: 256
+  DEPTH_30.0:
+    HEIGHT: 256
+    HFOV: 90
+    MAX_DEPTH: 10.0
+    MIN_DEPTH: 0.0
+    NORMALIZE_DEPTH: false
+    ORIENTATION:
+    - 0.0
+    - 0.5235987755982988
+    - 0.0
+    POSITION:
+    - 0
+    - 1.25
+    - 0
+    TYPE: HabitatSimDepthSensor
+    UUID: depth_30.0
+    WIDTH: 256
+  DEPTH_300.0:
+    HEIGHT: 256
+    HFOV: 90
+    MAX_DEPTH: 10.0
+    MIN_DEPTH: 0.0
+    NORMALIZE_DEPTH: false
+    ORIENTATION:
+    - 0.0
+    - 5.235987755982989
+    - 0.0
+    POSITION:
+    - 0
+    - 1.25
+    - 0
+    TYPE: HabitatSimDepthSensor
+    UUID: depth_300.0
+    WIDTH: 256
+  DEPTH_330.0:
+    HEIGHT: 256
+    HFOV: 90
+    MAX_DEPTH: 10.0
+    MIN_DEPTH: 0.0
+    NORMALIZE_DEPTH: false
+    ORIENTATION:
+    - 0.0
+    - 5.759586531581287
+    - 0.0
+    POSITION:
+    - 0
+    - 1.25
+    - 0
+    TYPE: HabitatSimDepthSensor
+    UUID: depth_330.0
+    WIDTH: 256
+  DEPTH_60.0:
+    HEIGHT: 256
+    HFOV: 90
+    MAX_DEPTH: 10.0
+    MIN_DEPTH: 0.0
+    NORMALIZE_DEPTH: false
+    ORIENTATION:
+    - 0.0
+    - 1.0471975511965976
+    - 0.0
+    POSITION:
+    - 0
+    - 1.25
+    - 0
+    TYPE: HabitatSimDepthSensor
+    UUID: depth_60.0
+    WIDTH: 256
+  DEPTH_90.0:
+    HEIGHT: 256
+    HFOV: 90
+    MAX_DEPTH: 10.0
+    MIN_DEPTH: 0.0
+    NORMALIZE_DEPTH: false
+    ORIENTATION:
+    - 0.0
+    - 1.5707963267948966
+    - 0.0
+    POSITION:
+    - 0
+    - 1.25
+    - 0
+    TYPE: HabitatSimDepthSensor
+    UUID: depth_90.0
+    WIDTH: 256
+  DEPTH_SENSOR:
+    HEIGHT: 256
+    HFOV: 90
+    MAX_DEPTH: 10.0
+    MIN_DEPTH: 0.0
+    NORMALIZE_DEPTH: false
+    ORIENTATION:
+    - 0.0
+    - 0.0
+    - 0.0
+    POSITION:
+    - 0
+    - 1.25
+    - 0
+    TYPE: HabitatSimDepthSensor
+    UUID: depth
+    WIDTH: 256
+  FORWARD_STEP_SIZE: 0.25
+  HABITAT_SIM_V0:
+    ALLOW_SLIDING: true
+    ENABLE_PHYSICS: false
+    GPU_DEVICE_ID: 0
+    GPU_GPU: false
+    PHYSICS_CONFIG_FILE: ./data/default.physics_config.json
+  RGB_120.0:
+    HEIGHT: 224
+    HFOV: 90
+    ORIENTATION:
+    - 0.0
+    - 2.0943951023931953
+    - 0.0
+    POSITION:
+    - 0
+    - 1.25
+    - 0
+    TYPE: HabitatSimRGBSensor
+    UUID: rgb_120.0
+    WIDTH: 224
+  RGB_150.0:
+    HEIGHT: 224
+    HFOV: 90
+    ORIENTATION:
+    - 0.0
+    - 2.6179938779914944
+    - 0.0
+    POSITION:
+    - 0
+    - 1.25
+    - 0
+    TYPE: HabitatSimRGBSensor
+    UUID: rgb_150.0
+    WIDTH: 224
+  RGB_180.0:
+    HEIGHT: 224
+    HFOV: 90
+    ORIENTATION:
+    - 0.0
+    - 3.141592653589793
+    - 0.0
+    POSITION:
+    - 0
+    - 1.25
+    - 0
+    TYPE: HabitatSimRGBSensor
+    UUID: rgb_180.0
+    WIDTH: 224
+  RGB_210.0:
+    HEIGHT: 224
+    HFOV: 90
+    ORIENTATION:
+    - 0.0
+    - 3.6651914291880923
+    - 0.0
+    POSITION:
+    - 0
+    - 1.25
+    - 0
+    TYPE: HabitatSimRGBSensor
+    UUID: rgb_210.0
+    WIDTH: 224
+  RGB_240.0:
+    HEIGHT: 224
+    HFOV: 90
+    ORIENTATION:
+    - 0.0
+    - 4.1887902047863905
+    - 0.0
+    POSITION:
+    - 0
+    - 1.25
+    - 0
+    TYPE: HabitatSimRGBSensor
+    UUID: rgb_240.0
+    WIDTH: 224
+  RGB_270.0:
+    HEIGHT: 224
+    HFOV: 90
+    ORIENTATION:
+    - 0.0
+    - 4.71238898038469
+    - 0.0
+    POSITION:
+    - 0
+    - 1.25
+    - 0
+    TYPE: HabitatSimRGBSensor
+    UUID: rgb_270.0
+    WIDTH: 224
+  RGB_30.0:
+    HEIGHT: 224
+    HFOV: 90
+    ORIENTATION:
+    - 0.0
+    - 0.5235987755982988
+    - 0.0
+    POSITION:
+    - 0
+    - 1.25
+    - 0
+    TYPE: HabitatSimRGBSensor
+    UUID: rgb_30.0
+    WIDTH: 224
+  RGB_300.0:
+    HEIGHT: 224
+    HFOV: 90
+    ORIENTATION:
+    - 0.0
+    - 5.235987755982989
+    - 0.0
+    POSITION:
+    - 0
+    - 1.25
+    - 0
+    TYPE: HabitatSimRGBSensor
+    UUID: rgb_300.0
+    WIDTH: 224
+  RGB_330.0:
+    HEIGHT: 224
+    HFOV: 90
+    ORIENTATION:
+    - 0.0
+    - 5.759586531581287
+    - 0.0
+    POSITION:
+    - 0
+    - 1.25
+    - 0
+    TYPE: HabitatSimRGBSensor
+    UUID: rgb_330.0
+    WIDTH: 224
+  RGB_60.0:
+    HEIGHT: 224
+    HFOV: 90
+    ORIENTATION:
+    - 0.0
+    - 1.0471975511965976
+    - 0.0
+    POSITION:
+    - 0
+    - 1.25
+    - 0
+    TYPE: HabitatSimRGBSensor
+    UUID: rgb_60.0
+    WIDTH: 224
+  RGB_90.0:
+    HEIGHT: 224
+    HFOV: 90
+    ORIENTATION:
+    - 0.0
+    - 1.5707963267948966
+    - 0.0
+    POSITION:
+    - 0
+    - 1.25
+    - 0
+    TYPE: HabitatSimRGBSensor
+    UUID: rgb_90.0
+    WIDTH: 224
+  RGB_SENSOR:
+    HEIGHT: 224
+    HFOV: 90
+    ORIENTATION:
+    - 0.0
+    - 0.0
+    - 0.0
+    POSITION:
+    - 0
+    - 1.25
+    - 0
+    TYPE: HabitatSimRGBSensor
+    UUID: rgb
+    WIDTH: 224
+  RGB_WIDE:
+    HEIGHT: 540
+    HFOV: 135
+    ORIENTATION:
+    - -0.5235987755982988
+    - 0.0
+    - 0.0
+    POSITION:
+    - 0.0
+    - 1.2
+    - 0.0
+    TYPE: HabitatSimRGBSensor
+    UUID: rgb_wide
+    WIDTH: 960
+  RGB_WIDE_BACK:
+    HEIGHT: 540
+    HFOV: 135
+    ORIENTATION:
+    - -0.5235987755982988
+    - 3.141592653589793
+    - 0.0
+    POSITION:
+    - 0.0
+    - 1.2
+    - 0.0
+    TYPE: HabitatSimRGBSensor
+    UUID: rgb_wide_back
+    WIDTH: 960
+  RGB_WIDE_LEFT:
+    HEIGHT: 540
+    HFOV: 135
+    ORIENTATION:
+    - -0.5235987755982988
+    - 1.5707963267948966
+    - 0.0
+    POSITION:
+    - 0.0
+    - 1.2
+    - 0.0
+    TYPE: HabitatSimRGBSensor
+    UUID: rgb_wide_left
+    WIDTH: 960
+  RGB_WIDE_RIGHT:
+    HEIGHT: 540
+    HFOV: 135
+    ORIENTATION:
+    - -0.5235987755982988
+    - -1.5707963267948966
+    - 0.0
+    POSITION:
+    - 0.0
+    - 1.2
+    - 0.0
+    TYPE: HabitatSimRGBSensor
+    UUID: rgb_wide_right
+    WIDTH: 960
+  SCENE: data/scene_datasets/habitat-test-scenes/van-gogh-room.glb
+  SEED: 0
+  SEMANTIC_SENSOR:
+    HEIGHT: 480
+    HFOV: 90
+    ORIENTATION:
+    - 0.0
+    - 0.0
+    - 0.0
+    POSITION:
+    - 0
+    - 1.25
+    - 0
+    TYPE: HabitatSimSemanticSensor
+    WIDTH: 640
+  TILT_ANGLE: 15
+  TURN_ANGLE: 15
+  TYPE: Sim-v1
+TASK:
+  ACTIONS:
+    ANSWER:
+      TYPE: AnswerAction
+    HIGHTOLOW:
+      TYPE: MoveHighToLowAction
+    HIGHTOLOWEVAL:
+      TYPE: MoveHighToLowActionEval
+    HIGHTOLOWINFER:
+      TYPE: MoveHighToLowActionInfer
+    LOOK_DOWN:
+      TYPE: LookDownAction
+    LOOK_UP:
+      TYPE: LookUpAction
+    MOVE_FORWARD:
+      TYPE: MoveForwardAction
+    PERTURBED_FORWARD:
+      TYPE: MoveForwardPerturbedAction
+    STOP:
+      TYPE: StopAction
+    TELEPORT:
+      TYPE: TeleportAction
+    TURN_LEFT:
+      TYPE: TurnLeftAction
+    TURN_RIGHT:
+      TYPE: TurnRightAction
+  ANSWER_ACCURACY:
+    TYPE: AnswerAccuracy
+  COLLISIONS:
+    TYPE: Collisions
+  COMPASS_SENSOR:
+    TYPE: CompassSensor
+  CORRECT_ANSWER:
+    TYPE: CorrectAnswer
+  DISTANCE_TO_GOAL:
+    DISTANCE_TO: POINT
+    TYPE: DistanceToGoal
+  EPISODE_INFO:
+    TYPE: EpisodeInfo
+  GLOBAL_GPS_SENSOR:
+    DIMENSIONALITY: 3
+    TYPE: GlobalGPSSensor
+  GOAL_SENSOR_UUID: pointgoal
+  GPS_SENSOR:
+    DIMENSIONALITY: 2
+    TYPE: GPSSensor
+  HEADING_SENSOR:
+    TYPE: HeadingSensor
+  IMAGEGOAL_SENSOR:
+    TYPE: ImageGoalSensor
+  INSTRUCTION_SENSOR:
+    TYPE: InstructionSensor
+  INSTRUCTION_SENSOR_UUID: instruction
+  MEASUREMENTS:
+  - DISTANCE_TO_GOAL
+  - SUCCESS
+  - SPL
+  - PATH_LENGTH
+  - ORACLE_SUCCESS
+  - STEPS_TAKEN
+  NDTW:
+    FDTW: true
+    GT_PATH: <unused>
+    SPLIT: val_unseen
+    SUCCESS_DISTANCE: 3.0
+    TYPE: NDTW
+  OBJECTGOAL_SENSOR:
+    GOAL_SPEC: TASK_CATEGORY_ID
+    GOAL_SPEC_MAX_VAL: 50
+    TYPE: ObjectGoalSensor
+  ORACLE_NAVIGATION_ERROR:
+    TYPE: OracleNavigationError
+  ORACLE_SPL:
+    TYPE: OracleSPL
+  ORACLE_SUCCESS:
+    SUCCESS_DISTANCE: 3.0
+    TYPE: OracleSuccess
+  PATH_LENGTH:
+    TYPE: PathLength
+  POINTGOAL_SENSOR:
+    DIMENSIONALITY: 2
+    GOAL_FORMAT: POLAR
+    TYPE: PointGoalSensor
+  POINTGOAL_WITH_GPS_COMPASS_SENSOR:
+    DIMENSIONALITY: 2
+    GOAL_FORMAT: POLAR
+    TYPE: PointGoalWithGPSCompassSensor
+  POSITION:
+    TYPE: Position
+  POSSIBLE_ACTIONS:
+  - STOP
+  - MOVE_FORWARD
+  - TURN_LEFT
+  - TURN_RIGHT
+  PROXIMITY_SENSOR:
+    MAX_DETECTION_RADIUS: 2.0
+    TYPE: ProximitySensor
+  QUESTION_SENSOR:
+    TYPE: QuestionSensor
+  RXR_INSTRUCTION_SENSOR:
+    TYPE: RxRInstructionSensor
+    features_path: data/datasets/RxR_VLNCE_v0/text_features/rxr_{split}/{id:06}_{lang}_text_features.npz
+  SDTW:
+    TYPE: SDTW
+  SENSORS:
+  - INSTRUCTION_SENSOR
+  SHORTEST_PATH_SENSOR:
+    GOAL_RADIUS: 0.5
+    TYPE: ShortestPathSensor
+    USE_ORIGINAL_FOLLOWER: false
+  SOFT_SPL:
+    TYPE: SoftSPL
+  SPL:
+    SUCCESS_DISTANCE: 3.0
+    TYPE: SPL
+  STEPS_TAKEN:
+    TYPE: StepsTaken
+  SUCCESS:
+    SUCCESS_DISTANCE: 3.0
+    TYPE: Success
+  SUCCESS_DISTANCE: 3.0
+  TOP_DOWN_MAP:
+    DRAW_BORDER: true
+    DRAW_GOAL_AABBS: true
+    DRAW_GOAL_POSITIONS: true
+    DRAW_SHORTEST_PATH: true
+    DRAW_SOURCE: true
+    DRAW_VIEW_POINTS: true
+    FOG_OF_WAR:
+      DRAW: true
+      FOV: 90
+      VISIBILITY_DIST: 5.0
+    MAP_PADDING: 3
+    MAP_RESOLUTION: 1024
+    MAX_EPISODE_STEPS: 1000
+    TYPE: TopDownMap
+  TOP_DOWN_MAP_VLNCE:
+    DRAW_BORDER: true
+    DRAW_FIXED_WAYPOINTS: true
+    DRAW_MP3D_AGENT_PATH: true
+    DRAW_REFERENCE_PATH: true
+    DRAW_SHORTEST_PATH: true
+    DRAW_SOURCE_AND_TARGET: true
+    FOG_OF_WAR:
+      DRAW: true
+      FOV: 79
+      VISIBILITY_DIST: 5.0
+    GRAPHS_FILE: data/connectivity_graphs.pkl
+    MAP_RESOLUTION: 1024
+    MAX_EPISODE_STEPS: 1000
+    TYPE: TopDownMapVLNCE
+  TYPE: VLN-v0
+  VLN_ORACLE_PROGRESS_SENSOR:
+    TYPE: VLNOracleProgressSensor

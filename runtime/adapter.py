@@ -1,4 +1,4 @@
-"""Habitat environment adapter used by the method (from EvoNav-X evo_v2/adapters.py).
+"""Habitat environment adapter used by the method.
 
 The method sees only what this adapter returns: the frontal RGB-D frame, the start panorama and the
 raw sensor dict. Metrics are read only after the episode is over."""
@@ -47,11 +47,7 @@ def make_frame(episode_id, step, raw, pose, path_m, normalized=False, minimum=0.
 
 
 class HabitatAdapter:
-    """Uses an ALREADY CREATED, non-auto-reset single Habitat VectorEnv.
-
-    runtime.py creates the real boundary after launch authorization. Offline
-    acceptance supplies a deterministic double of the same VectorEnv methods.
-    """
+    """Wraps an already created, non-auto-reset single Habitat VectorEnv."""
     def __init__(self, envs, initial_observation, episode_id, possible_actions,
                  *, auto_reset_done, normalized_depth, min_depth_m, max_depth_m,
                  native_forward_m, native_turn_deg, hfov_deg):

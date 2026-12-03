@@ -1,11 +1,7 @@
-"""e_v2 geometry: monocular-depth candidates, self-built top-down map, rendering.
+"""Reachable points from depth, the top-down history map and its rendering.
 
-Only the agent's own observations are used: forward RGB-D, the start panorama, and
-the per-step motion receipts (translation, yaw). No dataset/simulator pose, no GT.
-Conventions: yaw/bearing positive = turn LEFT (same sign as receipt yaw_deg).
-Camera: depth 256x256, RGB 224x224, HFOV 90 deg, height 1.25 m (habitat_config).
-V1.4w: the model additionally sees a wide RGB camera (HSGM official spec: 960x540, HFOV 135 deg, 30 deg down,
-height 1.2 m, sensor rgb_wide); all depth geometry (candidates, map, safety) stays on the standard depth camera.
+Only the agent's own observations are used: the forward RGB-D view, the start look-around and the per-step motion
+receipts (translation, yaw). Yaw and bearing are positive to the left.
 """
 import math
 
@@ -24,7 +20,7 @@ WIDE_W, WIDE_H, WIDE_HFOV, WIDE_H_CAM, WIDE_PITCH_DOWN = 960, 540, 135.0, 1.2, 3
 H_CAM = 1.25
 CLEAR = 0.15                      # lateral clearance each side of a ray (robot radius 0.1 + margin)
 BEARINGS = np.arange(-40, 41, 5)  # degrees, positive = left
-MAX_CAND_M = 2.0                  # V1.1: 3.0 -> 2.0 m (V1 overshot the goal in 7/20 episodes)
+MAX_CAND_M = 2.0
 CELL = 0.1
 HALF = 25.0
 N = int(2 * HALF / CELL)
@@ -243,7 +239,7 @@ def view_overlay(rgb, cands, visited, label=None, scale=2, first=1):
 
 
 def project_wide(bearing, dist):
-    """V1.4w: floor point at (bearing deg, positive = left; dist m) -> pixel in the wide camera (pinhole, pitched down)."""
+    """Floor point at (bearing deg, positive = left; dist m) -> pixel in the wide camera (pinhole, pitched down)."""
     f = (WIDE_W / 2.0) / math.tan(math.radians(WIDE_HFOV / 2)); cx, cy = (WIDE_W - 1) / 2.0, (WIDE_H - 1) / 2.0
     t, p = math.radians(bearing), math.radians(WIDE_PITCH_DOWN)
     x, y, z = -dist * math.sin(t), WIDE_H_CAM, dist * math.cos(t)          # camera frame before pitch: x right, y down, z forward
@@ -253,7 +249,7 @@ def project_wide(bearing, dist):
 
 
 def wide_overlay(rgb, cands, visited, first=1, label=None):
-    """V1.4w: numbered candidates drawn on the native-resolution wide view (no resizing). V1.13: first/label for side views."""
+    """Numbered candidates drawn on the native-resolution wide view."""
     im = Image.fromarray(np.asarray(rgb, dtype=np.uint8)[..., :3]).convert('RGB')
     assert im.size == (WIDE_W, WIDE_H), im.size
     dr = ImageDraw.Draw(im)

@@ -1,22 +1,9 @@
-"""e_v2 episode loop: ONE model call per decision, grounded candidates executed by a
-deterministic controller, self-built top-down map, HSGM-style two-stage stop.
+"""EvoNav-X episode loop.
 
-Per decision: current view with numbered depth candidates + egocentric map -> model picks a
-candidate / turn / STOP and says whether the current sub-instruction is done. The controller
-turns toward the candidate and walks up to 3 m (depth safety checked before every forward).
-The first STOP never ends the episode: the next decision re-asks with a 1 m ring on the map;
-a second consecutive STOP ends it. Step cap 100 primitives (STOP at step 99 as in e_v1).
-V1.4w (= V1.4 with a wide camera for the model): CURRENT VIEW is the rgb_wide sensor (960x540, HFOV 135, 30 deg down).
-V1.13 (route B = V1.4w + LEFT/RIGHT wide views only when needed + verify-before-stop): two more wide sensors at +-90 deg
-yaw (rgb_wide_left/right) are shown, together with candidates from the existing +-90 deg standard depth sensors, only
-(a) on the re-check after a first STOP, (b) right after a sub-instruction is completed, (c) right after a blocked move.
-They are read from extra sensors (no turning, no primitive steps).
-V1.16 (= V1.13 + high-resolution wide start look-around): the one-time start decision sees FRONT/LEFT/BACK/RIGHT wide
-views (rgb_wide, rgb_wide_left, rgb_wide_back, rgb_wide_right; driver run_one_wide4.py) instead of the 12-tile 224 px
-mosaic; start candidates are unchanged (12-view standard depth panorama), each drawn in the nearest wide view.
-V1.17 (= V1.16 + route memory): the start reply also gives a short route plan that is repeated in every decision, and
-every decision lists all decisions taken on the current sub-instruction (up to 8, each with what was expected) instead
-of only the last three (the last three are still used right after a sub-instruction changes).
+One LLM call per decision: the model sees the current view with numbered reachable points and the history map, and
+replies with a point, a turn or STOP; a deterministic controller executes the reply. The left and right views are
+added only after a blocked move, a completed sub-instruction or a proposed stop, and a stop ends the episode only
+when the next decision confirms it.
 """
 import json
 import math
@@ -33,9 +20,9 @@ from .prompts import SYSTEM, START_EXTRA, decision_text, start_text
 TURNS = {'L30': 2, 'R30': -2, 'L90': 6, 'R90': -6, 'B': 12}
 VIEW_LABELS = ['FRONT', 'L30', 'L60', 'L90', 'L120', 'L150', 'B', 'R150', 'R120', 'R90', 'R60', 'R30']
 MAX_FORMAT_ATTEMPTS = 3
-SIDE = ((90, 'rgb_wide_left', 'depth_90.0', 'LEFT VIEW'), (270, 'rgb_wide_right', 'depth_270.0', 'RIGHT VIEW'))   # V1.13
+SIDE = ((90, 'rgb_wide_left', 'depth_90.0', 'LEFT VIEW'), (270, 'rgb_wide_right', 'depth_270.0', 'RIGHT VIEW'))
 START_WIDE = ((0, 'rgb_wide', 'FRONT (current heading)'), (90, 'rgb_wide_left', 'LEFT'), (180, 'rgb_wide_back', 'BACK'),
-              (-90, 'rgb_wide_right', 'RIGHT'))   # V1.16: start look-around views (yaw, sensor, label)
+              (-90, 'rgb_wide_right', 'RIGHT'))   # start look-around views (yaw, sensor, label)
 VERIFY_NOTE = ('You chose STOP last time. Before finishing, also check the LEFT and RIGHT views (images 2 and 3) together with '
                'the CURRENT VIEW; the blue ring on the map is 1 m around you. Check the WHOLE instruction: is its FINAL '
                'destination within about 1 m, and do its details hold here (the room you should be in, objects that should be '
@@ -59,8 +46,8 @@ class Episode:
         self.subtasks, self.pointer = [], 0
         self.stop_pending, self.notes_next = False, []
         self.format_failures = 0
-        self.side_reason = None    # V1.13: why the next decision gets LEFT/RIGHT views
-        self.plan = ''             # V1.17: route plan written at the start
+        self.side_reason = None    # why the next decision gets LEFT/RIGHT views
+        self.plan = ''             # route plan written at the start
 
     # ---------- bookkeeping ----------
     def write(self, event, **payload):
@@ -156,7 +143,7 @@ class Episode:
         for k, yaw in enumerate(sorted(panorama)):
             self.map.integrate(panorama[yaw][1], 0.0, 0.0, math.radians(yaw))
         pc = G.panorama_candidates({yaw: panorama[yaw][1] for yaw in panorama})
-        assigned = {c: [] for c, _, _ in START_WIDE}   # V1.16: each candidate drawn in the nearest wide view
+        assigned = {c: [] for c, _, _ in START_WIDE}   # each candidate drawn in the nearest wide view
         for y, b, g, d in pc:
             c = min((c for c, _, _ in START_WIDE), key=lambda c: abs(norm180(g - c)))
             assigned[c].append((norm180(g - c), d, g))
@@ -182,7 +169,7 @@ class Episode:
         st = value.get('subtasks')
         self.subtasks = [str(s).strip() for s in st if str(s).strip()] if isinstance(st, list) and st else [instruction.strip()]
         act = value['action']
-        self.plan = ' '.join(str(value.get('plan', '')).split())[:300]   # V1.17
+        self.plan = ' '.join(str(value.get('plan', '')).split())[:300]
         self.write('start', subtasks=self.subtasks, response=value, n_candidates=len(gcands))
         if act.isdigit():
             b, d = gcands[int(act) - 1]
@@ -197,14 +184,14 @@ class Episode:
                                    pose=(self.pose.x, self.pose.z)))
 
     def side_depth(self, key):
-        """V1.13: metric depth of an extra (side) depth sensor, same calibration as the frontal frame."""
+        """Metric depth of a side depth sensor, with the same calibration as the frontal frame."""
         normalized, lo, hi = self.env.depth_config
         z = np.asarray(self.env.raw[key], dtype=np.float32).copy()
         return lo + z * (hi - lo) if normalized else z
 
     # ---------- main loop ----------
     def decide(self):
-        reason = 'verify' if self.stop_pending else self.side_reason   # V1.13: LEFT/RIGHT views only when needed
+        reason = 'verify' if self.stop_pending else self.side_reason   # LEFT/RIGHT views only when needed
         self.side_reason = None
         cands, prof = G.candidates(self.frame.depth_m)
         n_front, side = len(cands), []
@@ -232,12 +219,12 @@ class Episode:
                          'Is the FINAL destination of the instruction within about 1 m? Nearest obstacle straight ahead: %s. '
                          'Reply STOP again to finish, or choose another action to get closer.'
                          % ('%.1f m' % ahead if ahead is not None else 'none within 10 m'))
-        cur = [d for d in self.decisions if d.get('ptr') == self.pointer]          # V1.17: whole current sub-instruction
+        cur = [d for d in self.decisions if d.get('ptr') == self.pointer]          # whole current sub-instruction
         hist = cur[-8:] if len(cur) > 3 else self.decisions[-3:]
         recent = ['%s (you expected: %s)' % (d['summary'], d['expected']) for d in hist]
         options = [str(i) for i in range(1, len(cands) + 1)] + list(TURNS) + ['STOP']
         view = G.wide_overlay(self.env.raw['rgb_wide'], cands[:n_front], visited[:n_front],
-                              label='CURRENT VIEW (front)' if side else None)   # V1.4w: the model sees the wide camera
+                              label='CURRENT VIEW (front)' if side else None)   # the model sees the wide camera
         side_imgs = [G.wide_overlay(self.env.raw[k], sc, visited[i0:i0 + len(sc)], first=i0 + 1, label=lab)
                      for k, lab, sc, i0 in side]
         mapimg = self.map.render(self.pose, cand_world=world, visited=visited, stop_ring=self.stop_pending)
@@ -254,14 +241,14 @@ class Episode:
                                        expected='', pose=(self.pose.x, self.pose.z)))
             return False
         act = value['action']
-        try:                                      # V1.1: model reports how many sub-instructions are done (may jump ahead)
+        try:                                      # model reports how many sub-instructions are done (may jump ahead)
             done = int(float(value.get('completed', self.pointer)))
         except (TypeError, ValueError):
             done = self.pointer
         before = self.pointer
         self.pointer = max(self.pointer, min(done, len(self.subtasks) - 1))
         if self.pointer > before:
-            self.side_reason = 'subtask'          # V1.13: look left/right right after completing a sub-instruction
+            self.side_reason = 'subtask'          # look left/right right after completing a sub-instruction
         if act == 'STOP':
             if self.stop_pending:
                 self.write('decision', step=step0, action=act, response=value, n_candidates=len(cands), terminal=True, side=reason)
@@ -281,7 +268,7 @@ class Episode:
                     step0, act, moved, '' if why == 'completed' else ' (stopped early: %s)' % why.replace('_', ' '))
                 if why in ('collision', 'depth_refused'):
                     self.notes_next.append('Your last move was blocked after %.2f m (orange X on the map).' % moved)
-                    self.side_reason = 'blocked'          # V1.13
+                    self.side_reason = 'blocked'
         self.decisions.append(dict(step=step0, action=act, summary=summary, expected=str(value.get('expected', ''))[:200], ptr=self.pointer,
                                    pose=(self.pose.x, self.pose.z)))
         self.write('decision', step=step0, action=act, response=value, n_candidates=len(cands),

@@ -1,4 +1,4 @@
-"""The method files are byte-identical to the code of the paper runs."""
+"""The method files are unchanged: the code of the paper runs, with only comments and docstrings edited."""
 import hashlib
 from pathlib import Path
 

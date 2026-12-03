@@ -146,7 +146,6 @@ class VLNCEDatasetV1(Dataset):
                 for g_index, goal in enumerate(episode.goals):
                     episode.goals[g_index] = NavigationGoal(**goal)
             self.episodes.append(episode)
-        # print("len(self.episodes): ", len(self.episodes)) # 能够正常加载
         random.shuffle(self.episodes)
 
 

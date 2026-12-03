@@ -1,7 +1,6 @@
-"""Minimal OpenAI-compatible chat client for the local vLLM Qwen3.8 servers.
+"""Minimal OpenAI-compatible chat client.
 
-Model parameters stay at their defaults: the request carries only model + messages
-(no temperature, max_tokens, reasoning_effort or other overrides).
+Model parameters stay at their defaults: the request carries only the model and the messages.
 """
 import base64
 import io

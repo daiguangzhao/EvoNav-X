@@ -1,4 +1,4 @@
-"""e_v2 prompts: one short system prompt; one user message per decision."""
+"""Prompts: one system prompt and one user message per decision."""
 
 SYSTEM = """You are a robot navigating indoors by following a natural-language route instruction.
 You have ONE forward-facing wide camera (135-degree horizontal field of view, tilted 30 degrees down); you cannot
@@ -72,7 +72,7 @@ def decision_text(instruction, subtasks, pointer, recent, notes, options, step, 
     lines = ['Instruction: ' + instruction.strip(), 'Sub-instructions (in order, %d completed so far):' % pointer,
              subtask_lines(subtasks, pointer), 'FINAL destination (where you must STOP): ' + subtasks[-1]]
     if plan:
-        lines.append('Your route plan from the start: ' + plan)          # V1.17
+        lines.append('Your route plan from the start: ' + plan)
     if recent:
         lines.append('Your decisions on the current sub-instruction (oldest first):' if len(recent) > 3 else 'Your recent decisions:')
         lines += ['  ' + r for r in recent]

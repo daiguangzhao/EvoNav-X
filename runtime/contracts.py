@@ -1,4 +1,4 @@
-"""Value objects passed between the method and the environment adapter (from EvoNav-X evo_v2/contracts.py)."""
+"""Value objects passed between the method and the environment adapter."""
 
 import math
 from dataclasses import dataclass, field
